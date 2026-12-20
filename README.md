@@ -57,3 +57,16 @@ a strict source-of-truth prompt
 
 So questions such as what is your name?, what is your education?, and common misspellings such as eduction can retrieve the relevant profile section instead of immediately falling back to a generic "I don't have that information" response.
 
+
+## Live Demo
+
+https://abrarai-mgykzcmjykezpof7ysaemf.streamlit.app/
+
+## Author
+
+Syed Abrar Hussain Shah
+
+- LinkedIn: https://www.linkedin.com/in/syed-abrar-hussain-shah-335345417/
+- GitHub: https://github.com/syadabrar985-ship-it
+
+
