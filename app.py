@@ -30,7 +30,7 @@ MAX_HISTORY = 8
 
 st.set_page_config(
     page_title=APP_TITLE,
-    page_icon="🤖",
+    page_icon=None,
     layout="centered",
 )
 
@@ -387,21 +387,106 @@ Answer the user's question now.
 
 
 # ============================================================
-# UI
+# UI — Dark navy + gold premium layout
 # ============================================================
 
-st.title("🤖 Ask Abrar")
-st.caption("Ask questions about Syed Abrar Hussain Shah.")
+CUSTOM_CSS = """
+<style>
+:root { color-scheme: dark; }
+.stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"] {
+  background: #071426 !important; color: #f5f1e6 !important;
+}
+[data-testid="stHeader"], [data-testid="stToolbar"], footer { display: none !important; }
+.block-container { max-width: 880px; padding-top: 2.2rem; }
+.topbar { display:flex; justify-content:space-between; align-items:center;
+  border-bottom:1px solid rgba(201,162,39,.35); padding-bottom:14px; margin-bottom:34px; }
+.brand { display:flex; gap:12px; align-items:center; }
+.logo { width:42px; height:42px; border:1px solid #c9a227; border-radius:10px;
+  display:flex; align-items:center; justify-content:center; color:#e5c15c;
+  font-family:Georgia,serif; font-size:20px; background:#0a1d38; }
+.brand-name { color:#ffffff; font-weight:700; font-size:17px; line-height:1.1; }
+.brand-sub { color:#c9a227; font-size:10px; letter-spacing:.22em; text-transform:uppercase; }
+.live { color:#e5c15c; border:1px solid rgba(201,162,39,.6); border-radius:999px;
+  padding:4px 12px; font-size:11px; letter-spacing:.14em; text-transform:uppercase; }
+.eyebrow { text-align:center; color:#c9a227; letter-spacing:.28em; font-size:11px;
+  text-transform:uppercase; margin-bottom:12px; }
+.hero { text-align:center; font-family:Georgia,'Times New Roman',serif;
+  font-size:46px; line-height:1.12; color:#ffffff; margin:0 0 14px 0; font-weight:500; }
+.hero em { color:#e5c15c; }
+.sub { text-align:center; color:#b9c2d4; font-size:16px; max-width:620px;
+  margin:0 auto 30px auto; line-height:1.6; }
+div[data-testid="stButton"] > button {
+  background:#0a1d38 !important; color:#f5f1e6 !important;
+  border:1px solid rgba(201,162,39,.55) !important; border-radius:999px !important;
+  padding:8px 14px !important; font-size:13px !important; width:100%;
+}
+div[data-testid="stButton"] > button:hover {
+  background:#c9a227 !important; color:#071426 !important; border-color:#c9a227 !important;
+}
+[data-testid="stChatMessage"] { background:#0a1d38 !important;
+  border:1px solid rgba(201,162,39,.28) !important; border-left:3px solid #c9a227 !important;
+  border-radius:14px !important; }
+[data-testid="stChatMessage"] :is(p,span,li,strong,em,code) { color:#f5f1e6 !important; }
+[data-testid="stChatMessage"] a { color:#e5c15c !important; }
+[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) {
+  background:#c9a227 !important; border-color:#c9a227 !important; }
+[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) :is(p,span,li,strong,em,code) {
+  color:#071426 !important; }
+[data-testid="stBottom"], [data-testid="stBottomBlockContainer"] { background:#071426 !important; }
+[data-testid="stChatInput"] { background:#0a1d38 !important;
+  border:1px solid rgba(201,162,39,.65) !important; border-radius:16px !important; }
+[data-testid="stChatInput"] textarea { background:#0a1d38 !important; color:#ffffff !important;
+  caret-color:#e5c15c !important; }
+[data-testid="stChatInput"] textarea::placeholder { color:#8fa0ba !important; opacity:1 !important; }
+[data-testid="stChatInputSubmitButton"] { background:#c9a227 !important; color:#071426 !important; }
+section[data-testid="stSidebar"] { background:#050f1f !important;
+  border-right:1px solid rgba(201,162,39,.3) !important; }
+section[data-testid="stSidebar"] :is(p,span,li) { color:#dbe3f2 !important; }
+section[data-testid="stSidebar"] h2, section[data-testid="stSidebar"] h3 { color:#e5c15c !important; }
+section[data-testid="stSidebar"] a { color:#e5c15c !important; }
+.app-footer { border-top:1px solid rgba(201,162,39,.35); margin-top:44px; padding-top:16px;
+  text-align:center; color:#8fa0ba; font-size:13px; line-height:1.7; }
+.app-footer b { color:#e5c15c; font-weight:600; }
+@media (max-width:640px){ .hero{font-size:34px;} }
+</style>
+"""
+st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
+
+st.markdown(
+    """
+    <div class="topbar">
+      <div class="brand"><div class="logo">A</div>
+        <div><div class="brand-name">AbrarAI</div>
+        <div class="brand-sub">Syed Abrar Hussain Shah</div></div>
+      </div>
+      <div class="live">Live</div>
+    </div>
+    <div class="eyebrow">Aspiring AI Engineer</div>
+    <h1 class="hero">Ask anything about <em>Syed Abrar</em></h1>
+    <p class="sub">Education, skills, live AI projects, certificates and internship
+    goals — answered from Syed's verified personal profile.</p>
+    """,
+    unsafe_allow_html=True,
+)
 
 with st.sidebar:
-    st.subheader("About this app")
+    st.subheader("About")
     st.write(
-        "This is a hybrid RAG chatbot using open-source embeddings, "
-        "FAISS retrieval, and Groq's GPT-OSS 120B."
+        "AbrarAI is a personal RAG chatbot about Syed Abrar Hussain Shah, "
+        "an aspiring AI engineer from Skardu, Gilgit-Baltistan."
     )
-    st.divider()
-    st.caption(f"Embedding: `{EMBEDDING_MODEL}`")
-    st.caption(f"LLM: `{GROQ_MODEL}`")
+    st.subheader("Technology")
+    st.write("Python · RAG · FAISS")
+    st.write("Embeddings · Groq LLM · Streamlit")
+    st.subheader("Links")
+    st.markdown("[LinkedIn](https://www.linkedin.com/in/syed-abrar-hussain-shah-335345417/)")
+    st.markdown("[GitHub](https://github.com/syadabrar985-ship-it)")
+    st.markdown("[Hugging Face](https://huggingface.co/453gdgw)")
+    st.markdown("[GB Government Chatbot](https://gb-government-rag-chatbot.streamlit.app/)")
+    st.markdown("[UOBS Chatbot](https://uobs-rag-chatbot-dveggtdaccv8exbq3hzzl6.streamlit.app/)")
+    if st.button("Clear conversation"):
+        st.session_state.messages = []
+        st.rerun()
 
 try:
     chunks, vocabulary = load_knowledge_base()
@@ -425,21 +510,18 @@ groq_client = get_groq_client(api_key)
 if "messages" not in st.session_state:
     st.session_state.messages = []
 
-for message in st.session_state.messages:
-    with st.chat_message(message["role"]):
-        st.markdown(message["content"])
 
-question = st.chat_input("Ask a question about Abrar...")
+def clean_answer(text: str) -> str:
+    text = re.sub(r"<br\s*/?>", "\n", text, flags=re.I)
+    text = re.sub(r"</?[a-zA-Z][^>]*>", "", text)
+    return text.strip()
 
-if question:
-    st.session_state.messages.append(
-        {"role": "user", "content": question}
-    )
 
-    with st.chat_message("user"):
+def ask(question: str) -> None:
+    st.session_state.messages.append({"role": "user", "content": question})
+    with st.chat_message("user", avatar="user"):
         st.markdown(question)
-
-    with st.chat_message("assistant"):
+    with st.chat_message("assistant", avatar="assistant"):
         with st.spinner("Thinking..."):
             try:
                 retrieved = retrieve_chunks(
@@ -450,24 +532,58 @@ if question:
                     index=vector_index,
                     top_k=TOP_K,
                 )
-
-                answer = generate_answer(
-                    question=question,
-                    context_chunks=retrieved,
-                    history=st.session_state.messages,
-                    client=groq_client,
+                answer = clean_answer(
+                    generate_answer(
+                        question=question,
+                        context_chunks=retrieved,
+                        history=st.session_state.messages,
+                        client=groq_client,
+                    )
                 )
-
                 st.markdown(answer)
                 st.session_state.messages.append(
                     {"role": "assistant", "content": answer}
                 )
-
             except Exception as exc:
                 st.error(
                     "Something went wrong while generating the answer. "
                     "Please check your Groq API key and try again."
                 )
-                # Keep technical details out of the chat UI.
                 print(f"Application error: {type(exc).__name__}: {exc}")
 
+
+SUGGESTED = [
+    "Who is Syed Abrar Hussain Shah?",
+    "What projects has Syed built?",
+    "What are Syed's skills?",
+    "How can I contact Syed?",
+    "Is Syed looking for an internship?",
+    "What certificates does Syed have?",
+]
+
+if not st.session_state.messages:
+    cols = st.columns(3)
+    for i, suggestion in enumerate(SUGGESTED):
+        if cols[i % 3].button(suggestion, key=f"suggested_{i}"):
+            ask(suggestion)
+            st.rerun()
+
+for message in st.session_state.messages:
+    with st.chat_message(message["role"], avatar=message["role"]):
+        st.markdown(clean_answer(message["content"]))
+
+question = st.chat_input("Ask a question about Syed Abrar...")
+
+if question:
+    ask(question)
+    st.rerun()
+
+st.markdown(
+    """
+    <div class="app-footer">
+      Built by <b>Syed Abrar Hussain Shah</b> — Aspiring AI Engineer<br>
+      Skardu, Gilgit-Baltistan, Pakistan
+    </div>
+    """,
+    unsafe_allow_html=True,
+)

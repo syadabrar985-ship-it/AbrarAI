@@ -1,447 +1,80 @@
 # Knowledge Base — Syed Abrar Hussain Shah
+This is the verified personal profile of Syed Abrar Hussain Shah, updated on 21 December 2026. It contains his identity, education, skills, projects, certificates, languages, links, internship goal, and answers to common questions about him.
 
-SOURCE OF TRUTH:
-The profile below is the only source of personal facts for this application.
-The application may use natural-language aliases and typo correction for retrieval,
-but it must not invent personal facts that are not present in this profile.
+## Who Is Syed Abrar Hussain Shah
+Syed Abrar Hussain Shah is an aspiring AI engineer from Skardu, Gilgit-Baltistan, Pakistan. He builds practical AI chatbots using Python, Retrieval-Augmented Generation (RAG), large language models (LLMs), embeddings, FAISS vector search, and Streamlit. His focus is making AI answer from trusted documents instead of guesswork, and building tools that solve real information problems for people in Gilgit-Baltistan and beyond. In public wording he prefers to be described as "an aspiring AI engineer."
 
-COMMON QUESTION ALIASES:
-- Name: name, full name, who are you, what is your name
-- Education: education, study, studies, degree, university, school, intermediate, qualification
-- Career: career, goal, ambition, internship, AI engineer
-- Python: python, programming language, coding
-- SQL: sql, database, sqlite, queries
-- Pandas: pandas, dataframe, data cleaning, data analysis
-- SQLAlchemy: sqlalchemy, ORM, engine, session, mapped_column, relationships
-- RAG: rag, retrieval augmented generation, embeddings, vector database, FAISS
-- Projects: projects, portfolio, sales project, chatbot, document analyzer
-- Web: HTML, CSS, JavaScript, FastAPI, Streamlit, GitHub, Hugging Face, WordPress
-- German: German, deutsch, pronunciation, numbers, days
-- English: spoken English, English practice, conversation
-- Gilgit-Baltistan: Skardu, GB, mountains, valleys, Deosai, tourism
-- Learning style: learning style, roadmap, how you learn, practical learning
-- Development philosophy: learn build deploy share, portfolio, deployment
+## Quick Answers About Syed
+What is your name? Syed Abrar Hussain Shah. Where are you from? Skardu, Gilgit-Baltistan, Pakistan. What do you do? He is an aspiring AI engineer who builds RAG and LLM chatbots in Python. What is your main skill? Python-based AI chatbot development with RAG, embeddings, FAISS, Groq API, prompt engineering, and Streamlit. What are you looking for? A remote, paid AI/ML internship. How can I contact you? Email syad.abrar.986@gmail.com, or connect on LinkedIn.
 
-PROFILE:
-## About You — Syed Abrar Hussain Shah
+## Education
+Syed Abrar Hussain Shah is studying for a Bachelor of Science in Computer Science (BSCS) at the University of Baltistan, Skardu. He is currently in his 4th semester, with a university GPA of 3.51. His earlier education includes Intermediate in Computer Science (ICS) at Uswa Public School and College, Skardu. His academic interests are artificial intelligence, generative AI, machine learning, and building practical AI applications.
 
-### 👤 Personal Background
+## Education Questions And Answers
+What is your education? BSCS undergraduate, 4th semester, University of Baltistan, Skardu. What is your GPA? 3.51. Which university do you study at? University of Baltistan (UOBS), Skardu. What semester are you in? 4th semester of BS Computer Science. Are you a graduate? No, he is currently an undergraduate student and an aspiring AI engineer.
 
-Your name is **Syed Abrar Hussain Shah**, and you are from **Skardu, Gilgit-Baltistan, Pakistan**. You have a strong connection with the natural beauty of GB, including its mountains, valleys, meadows, deserts, and places such as Deosai.
+## Technical Skills Overview
+Syed's technical skills are Python, SQL, Generative AI, LLM integration, AI chatbot development, Retrieval-Augmented Generation (RAG), text chunking, embeddings, FAISS vector search, Groq API, prompt engineering, Pandas, data processing, FastAPI, API integration, and Streamlit. He builds complete chatbot pipelines: collecting and cleaning documents, chunking text, creating embeddings, indexing them in FAISS, retrieving relevant chunks, and generating grounded answers with an LLM.
 
-You have also shown an interest in **tourism and guiding**, particularly because of your familiarity with the region and its landscapes.
+## Python And Programming Skills
+Python is Syed's main programming language. He uses Python for AI chatbot development, RAG pipelines, data processing with Pandas, API integration, FastAPI backend fundamentals, and Streamlit web applications. He also knows SQL for databases and data work. His projects on GitHub are public Python repositories showing chatbot logic, embeddings, FAISS retrieval, and LLM integration.
 
-### 🎓 Education
+## AI And RAG Skills
+Syed specializes in Generative AI and LLM integration. His RAG skills include document collection, data cleaning, text chunking, embeddings, FAISS semantic search, retrieval ranking, prompt engineering, and grounded answer generation that reduces hallucinations. He has used the Groq API with large language models, Sentence Transformers embeddings, and BAAI/bge-m3 embeddings in his chatbot projects.
 
-You are pursuing a **BS in Computer Science** at the **University of Baltistan, Skardu (UOBS)**.
+## Skills Questions And Answers
+What are your skills? Python, SQL, RAG, LLMs, embeddings, FAISS, Groq API, prompt engineering, Pandas, FastAPI, and Streamlit. Do you know machine learning? He is learning AI engineering and machine learning through the IBM AI Engineering Professional Certificate and practical projects. What is RAG? Retrieval-Augmented Generation: searching trusted documents for relevant chunks first, then letting the LLM answer using only those chunks. Why FAISS? It is fast, free, and works well for semantic search without a separate database server.
 
-Your educational background includes:
+## Projects Overview
+Syed has built and deployed several live AI projects: the GB Government RAG Chatbot, the UOBS RAG Chatbot, AbrarAI (this personal chatbot), a Smart Document Analyzer on Hugging Face, and a Gemini PDF RAG Chatbot on GitHub. His projects are live demos anyone can try, with public code on GitHub. He also has an Activepieces automation flow called "AI Business Email Assistant" and a PDF Document Q&A skill prepared for the Agensi marketplace.
 
-- **BS Computer Science** — University of Baltistan, Skardu 
-- **Intermediate in Computer Science** 
--  School education at **Uswa Public School and College, Skardu** 
--  You completed school in **2018** 
+## GB Government RAG Chatbot Project
+The GB Government RAG Chatbot answers questions about the Government of Gilgit-Baltistan — departments, services, jobs, laws, and contact information — using official government website data. It was refreshed with fresh data on 21 December 2026 and has a dark navy and gold premium layout. Live demo: https://gb-government-rag-chatbot.streamlit.app/ Tech stack: Python, RAG, FAISS, embeddings, Groq LLM, Streamlit. It helps citizens who otherwise travel long distances and wait in queues for government information.
 
-You have developed your technical skills alongside your university education rather than relying only on your university coursework.
+## UOBS RAG Chatbot Project
+The UOBS RAG Chatbot is an AI assistant for the University of Baltistan that answers questions about admissions, programs, departments, fees, scholarships, news, and contact details. Its knowledge base was rebuilt from the official university website with 466 chunks of fresh data in December 2026, with a dark navy and gold premium layout. Live demo: https://uobs-rag-chatbot-dveggtdaccv8exbq3hzzl6.streamlit.app/ Tech stack: Python, RAG, FAISS, BAAI/bge-m3 embeddings, Groq LLM, Streamlit.
 
----
+## AbrarAI Personal Chatbot Project
+AbrarAI, also called Ask Abrar, is Syed Abrar Hussain Shah's personal AI chatbot. It answers questions about Syed himself — his education, skills, projects, certificates, and goals — using a verified personal knowledge base with hybrid semantic and keyword retrieval. Live demo: https://abrarai-mgykzcmjykezpof7ysaemf.streamlit.app/ Tech stack: Python, Streamlit, Sentence Transformers embeddings, FAISS, Groq API.
 
-# 🤖 Your Main Career Goal
+## Smart Document Analyzer And Hugging Face Projects
+Syed's Smart Document Analyzer is an AI-powered document analysis app hosted as a Hugging Face Space: https://huggingface.co/spaces/453gdgw/Document-Analyzer His Hugging Face profile is https://huggingface.co/453gdgw with three running Spaces: AI Image Generator, Gemini AI Image Generator, and Smart Document Analyzer.
 
-Your current major career goal is:
+## Gemini PDF RAG Chatbot And Agensi Skill
+Syed's gemini-pdf-rag-chatbot on GitHub is a Streamlit chatbot that answers questions about PDF documents using embeddings, FAISS retrieval, and Gemini. Based on it, he prepared a "PDF Document Q&A" skill for the Agensi AI agent skills marketplace, priced at $9, which gives grounded answers with page citations and needs no API keys. The listing draft was prepared in December 2026.
 
-> **Become an AI Engineer and secure an AI Engineering internship.**
+## Activepieces Automation Project
+Syed has an Activepieces automation project flow named "AI Business Email Assistant", showing his interest in AI automation for business workflows in addition to chatbot development.
 
-You are actively building toward this goal through structured learning and practical projects.
+## Project Questions And Answers
+What projects have you built? GB Government RAG Chatbot, UOBS RAG Chatbot, AbrarAI, Smart Document Analyzer, and Gemini PDF RAG Chatbot. Which is your best project? The GB Government and UOBS chatbots are live, refreshed with fresh official data, and solve real information problems. Can I try your projects? Yes, the live Streamlit demos are public. Is your code public? Yes, on GitHub at https://github.com/syadabrar985-ship-it
 
-You have been following IBM's **AI Engineering** learning path on Coursera and have been working through topics such as:
+## Certificates
+Syed Abrar Hussain Shah holds these certificates: Introduction to FastAPI and Backend Development Fundamentals (Packt, August 2026); Databases and SQL for Data Science with Python (IBM, July 2026); Generative AI: Prompt Engineering Basics (IBM, July 2026); and Python for Data Science, AI and Development (IBM, July 2026). He is also pursuing the IBM AI Engineering Professional Certificate on Coursera, covering machine learning, deep learning, and AI engineering.
 
--  Artificial Intelligence fundamentals 
--  Generative AI 
--  Large Language Models (LLMs) 
--  Machine learning concepts 
--  AI security 
--  VAE-based generative models 
--  Evaluation metrics 
--  Embeddings 
--  Retrieval-Augmented Generation (RAG) 
--  Vector databases 
--  AI application development 
+## Certificate Questions And Answers
+What certificates do you have? FastAPI from Packt, and IBM certificates in SQL for Data Science, Generative AI Prompt Engineering, and Python for Data Science, AI and Development. Are you studying AI formally? Yes, the IBM AI Engineering Professional Certificate on Coursera is in progress, alongside his BSCS degree and practical projects.
 
-You don't simply want to collect certificates. You repeatedly emphasize **building real projects and understanding where each technology is actually used**.
+## Languages
+Syed speaks Balti, Urdu, and English, and German at a basic B1 level. Balti is the language of his home region, Baltistan. He is interested in improving his English and German for international opportunities.
 
----
+## Internship Goal
+Syed Abrar Hussain Shah is seeking a remote, paid AI/ML internship where he can contribute to real products and learn from a professional team. He applied to 20 remote paid internship and junior AI roles in December 2026. He is available to join immediately, works remotely from Skardu with his own laptop and internet, and is especially interested in roles involving Python, RAG, LLMs, chatbots, and Generative AI.
 
-# 💻 Your Technical Skills
+## Why Hire Syed
+Syed already ships live AI projects, not just tutorials: three deployed RAG chatbots with fresh data, public GitHub code, Hugging Face Spaces, and certificates from IBM and Packt. He learns fast, works independently, explains technical concepts simply, and shows his work publicly on LinkedIn, GitHub, and Hugging Face. As an aspiring AI engineer from Skardu, Gilgit-Baltistan, he brings a real-problem mindset: his chatbots help citizens and students who struggle to access information.
 
-You have been developing skills across several areas.
+## Teaching Strengths
+Syed has strong teaching strengths: explaining technical concepts in simple, understandable language, introducing beginners to Python programming and AI fundamentals, demonstrating practical AI applications through chatbot projects, encouraging project-based and hands-on learning, and breaking complex AI topics into manageable learning steps. His approach focuses on helping students understand not only how AI works, but how to build simple AI-powered applications themselves.
 
-### Python
+## Contact And Links
+Contact Syed Abrar Hussain Shah by email at syad.abrar.986@gmail.com. LinkedIn: https://www.linkedin.com/in/syed-abrar-hussain-shah-335345417/ GitHub: https://github.com/syadabrar985-ship-it Hugging Face: https://huggingface.co/453gdgw Live projects: GB Government Chatbot https://gb-government-rag-chatbot.streamlit.app/ UOBS Chatbot https://uobs-rag-chatbot-dveggtdaccv8exbq3hzzl6.streamlit.app/ AbrarAI https://abrarai-mgykzcmjykezpof7ysaemf.streamlit.app/
 
-Python is one of your main programming languages for AI development.
+## Contact Questions And Answers
+How can I contact Syed? Email syad.abrar.986@gmail.com or message him on LinkedIn. What is your GitHub? https://github.com/syadabrar985-ship-it What is your LinkedIn? https://www.linkedin.com/in/syed-abrar-hussain-shah-335345417/ What is your email? syad.abrar.986@gmail.com
 
-You prefer learning Python through **practical projects and simple examples** rather than overly theoretical explanations.
+## Location And Background
+Syed is from Skardu, in the Baltistan region of Gilgit-Baltistan, Pakistan, surrounded by the Karakoram mountains. His background inspires his work: building AI tools that help people in remote mountain regions access government and university information instantly, without long travel and queues.
 
-### SQL & Databases
-
-You are relatively strong in SQL.
-
-You have:
-
--  Completed an IBM SQL course on Coursera 
--  Earned an SQL certificate 
--  Studied SQL during your university coursework 
--  Practiced multi-table queries 
--  Worked with SQLite databases 
-
-Because you already understand SQL, you prefer **not to waste time relearning basic SQL commands** when studying technologies such as SQLAlchemy.
-
-### Pandas
-
-You have also practiced Pandas for data analysis, including:
-
--  DataFrame filtering 
-- `.loc` 
-- `groupby` 
-- `sort_values` 
-- `head` 
--  Missing-value handling 
--  Duplicate handling 
-- `np.where` 
--  Text operations 
--  Data cleaning 
-
-### SQLAlchemy
-
-You have worked with SQLAlchemy 2.x and explored:
-
--  Engine 
-- `text()` 
--  Transactions 
-- `commit()` 
--  Results 
-- `scalar()` 
-- `scalars()` 
--  ORM 
-- `DeclarativeBase` 
-- `Mapped` 
-- `mapped_column` 
-- `Session` 
-- `select()` 
--  Relationships 
--  Foreign keys 
-- `back_populates` 
--  Joins 
-- `selectinload()` 
-
-You prefer SQLAlchemy explanations that focus on **SQLAlchemy-specific concepts**, rather than repeating SQL basics.
-
----
-
-# 🧠 Your AI Learning Style
-
-One of the clearest things about you is your preferred learning style.
-
-You usually want:
-
-**Simple explanation → concrete example → code → practice → project**
-
-You often ask questions like:
-
--  "What is the purpose of this?" 
--  "Where are we standing in the roadmap?" 
--  "Is this actually necessary for an AI Engineer?" 
--  "Can we skip this?" 
--  "What should I learn next?" 
--  "Explain it simply." 
-
-You prefer **roadmap-driven learning** rather than learning random technologies without understanding their place in the bigger picture.
-
-You also care about avoiding unnecessary topics. For example, you questioned whether learning extensive SQLAlchemy material was actually useful for your AI Engineer objective.
-
----
-
-# 🚀 Your Practical AI Projects
-
-You have already started moving from learning into **building**.
-
-## 1. Sales Data AI Engineering Project
-
-You created a `sales.db` database containing:
-
--  Customers 
--  Products 
--  Sales 
-
-You then started using Pandas to load and clean the data.
-
-You worked on:
-
--  Reading SQLite data into Pandas 
--  Inspecting datasets 
--  Checking shape 
--  Checking data types 
--  Checking missing values 
--  Checking duplicates 
--  Cleaning category names 
--  Converting dates 
--  Merging tables 
-
-This project is important because it connects your **SQL + Python + Pandas + AI Engineering** skills.
-
----
-
-# 📄 2. RAG Applications
-
-You have become particularly interested in **Retrieval-Augmented Generation (RAG)**.
-
-You worked on the idea of an application where:
-
-**PDF → text extraction → chunks → embeddings → vector database → retrieval → LLM → answer**
-
-You explored technologies such as:
-
--  Python 
--  PDF processing 
--  Chunking 
--  Tokenization 
--  Embeddings 
--  FAISS 
--  Vector databases 
--  Groq API 
--  LLMs 
-
-Your goal is to create a practical **PDF-based RAG application** where a user uploads a document and asks questions about it.
-
-This is a very practical direction for your AI Engineering portfolio.
-
----
-
-# 🏫 3. University AI Chatbot
-
-You also wanted to create an AI chatbot for the **University of Baltistan, Skardu**.
-
-Your idea was to create a chatbot that could provide information from the university's portal and make it available through a web interface.
-
-You were interested in:
-
--  Python 
--  AI chatbot development 
--  RAG 
--  University information retrieval 
--  Streamlit 
--  GitHub 
--  Deployment 
-
-This demonstrates that you are increasingly thinking about **real-world AI products**, rather than just isolated coding exercises.
-
----
-
-# 🤗 4. Hugging Face Projects
-
-You also started experimenting with **Hugging Face Spaces**.
-
-Your first project was a document analyzer capable of processing documents and providing things such as:
-
--  Word count 
--  Sentence count 
--  Paragraph count 
-
-You worked through deployment problems and eventually got the project working.
-
-After that, you wanted to move toward something more advanced:
-
-> **An amazing AI chatbot.**
-
-This shows your progression from basic AI applications toward more complete AI products.
-
----
-
-# 🌐 Web Development
-
-Before focusing heavily on AI, you also developed web-development skills.
-
-You have worked with:
-
--  HTML 
--  CSS 
--  JavaScript 
--  FastAPI 
--  Streamlit 
--  GitHub 
--  Hugging Face Spaces 
-
-You have also considered **WordPress** because of the practical demand for websites and GUI-based website building in your local area.
-
-You tend to prefer **simple, professional interfaces** rather than unnecessarily complicated designs.
-
----
-
-# 🇩🇪 German Learning
-
-You recently started learning **German**.
-
-Your approach is different from traditional grammar-heavy learning.
-
-You believe strongly in:
-
-> **Speaking and practicing repeatedly.**
-
-You have practiced phrases such as:
-
--  Guten Morgen 
--  Tschüss 
--  Auf Wiedersehen 
--  Ich bin Syed Abrar. 
--  Ich komme aus Skardu. 
--  Mir geht es gut. 
--  Heute ist Montag. 
-
-You have also started learning:
-
-### Numbers
-
-ein, zwei, drei, vier, fünf, sechs, sieben, acht, neun, zehn
-
-### Days
-
-Montag, Dienstag, Mittwoch, Donnerstag, Freitag, Samstag, Sonntag
-
-You particularly want pronunciation practice and prefer very basic explanations because you are still at the beginner stage.
-
----
-
-# 🇬🇧 English Improvement
-
-You have also been working on your spoken English.
-
-You understand English content such as videos and podcasts reasonably well, but you want to become more comfortable **speaking English**.
-
-You prefer:
-
--  Simple English 
--  Conversation practice 
--  Corrections 
--  Short roleplays 
--  Natural everyday sentences 
-
-You don't want overly complicated English explanations.
-
----
-
-# 🌄 Connection With Gilgit-Baltistan
-
-Your background in **Skardu and Gilgit-Baltistan** is an important part of your interests.
-
-You have talked about:
-
--  Mountains 
--  Valleys 
--  Meadows 
--  Deserts 
--  Deosai 
--  Tourism 
--  Local businesses 
--  University activities 
--  Hotels and restaurants 
--  Local technology opportunities 
-
-You have also worked on digital projects related to businesses in Skardu, including website content and promotional material.
-
-This gives you an interesting combination:
-
-**Computer Science + AI + Local knowledge + Entrepreneurship**
-
----
-
-# 🧑‍💻 Your Development Philosophy
-
-From our conversations, you seem to follow a very practical philosophy:
-
-### Learn → Build → Deploy → Share
-
-Rather than:
-
-### Learn → Learn → Learn → Never Build
-
-You repeatedly want to:
-
-1.  Learn a technology. 
-2.  Understand why it matters. 
-3.  Build something with it. 
-4.  Put the project on GitHub. 
-5.  Deploy it. 
-6.  Use it as part of your portfolio. 
-7.  Move to the next relevant skill. 
-
-That is why you frequently ask for **complete projects**, including files such as:
-
-- `app.py` 
-- `requirements.txt` 
--  README 
--  deployment instructions 
-
----
-
-# 🎯 Your Current Direction
-
-If I summarize your current journey in one line:
-
-> **You are a BS Computer Science student from Skardu who is transitioning from general software/web development toward practical AI Engineering, with a strong focus on Python, data, RAG, LLM applications, deployment, and portfolio projects.**
-
-Your current technical path can roughly be represented as:
-
-**Computer Science**
-
-↓
-
-**Python**
-
-↓
-
-**SQL + Databases**
-
-↓
-
-**Pandas / Data Handling**
-
-↓
-
-**AI Fundamentals**
-
-↓
-
-**Machine Learning / Generative AI**
-
-↓
-
-**LLMs**
-
-↓
-
-**Embeddings + Vector Databases**
-
-↓
-
-**RAG**
-
-↓
-
-**AI Applications**
-
-↓
-
-**Deployment**
-
-↓
-
-**AI Engineer Internship**
-
-And you're currently moving through the **RAG / practical AI application-building stage**.
-
-### 🌟 Overall Profile
-
-You could describe yourself professionally as:
-
-> **Syed Abrar Hussain Shah is a Computer Science student at the University of Baltistan, Skardu, with a growing specialization in Artificial Intelligence and AI Engineering. He has practical experience with Python, SQL, databases, Pandas, FastAPI, Streamlit, Hugging Face, LLM applications, embeddings, vector databases, and Retrieval-Augmented Generation. His primary career objective is to become an AI Engineer and gain practical industry experience through AI engineering internships and real-world projects. Alongside technology, he has a strong interest in the natural environment and tourism of Gilgit-Baltistan and is interested in using technology to create practical solutions for local communities and businesses.**
-
+## Career Direction And Philosophy
+Syed's career direction is to become a professional AI engineer building practical LLM and RAG products. His philosophy is learn, build, deploy, and share: study a concept, build a real project with it, deploy it live, and share it publicly. He keeps his projects updated with fresh data and professional design, and is actively seeking a remote paid AI/ML internship as his next step.
