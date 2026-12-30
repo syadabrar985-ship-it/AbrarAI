@@ -1,5 +1,7 @@
+import inspect
 import os
 import re
+from datetime import datetime
 from difflib import get_close_matches
 from pathlib import Path
 
@@ -29,9 +31,10 @@ MAX_HISTORY = 8
 # ============================================================
 
 st.set_page_config(
-    page_title=APP_TITLE,
-    page_icon=None,
-    layout="centered",
+    page_title="AbrarAI",
+    page_icon=":material/person:",
+    layout="wide",
+    initial_sidebar_state="expanded",
 )
 
 
@@ -350,9 +353,10 @@ IMPORTANT RULES:
    "I don't see that detail in Abrar's profile."
    You may then briefly say what related information is available, if useful.
 8. For identity questions such as "what is your name?", interpret "your" as referring to Abrar/the person this assistant represents, unless the user explicitly asks about the AI itself.
-9. Prefer concise answers for simple questions and fuller answers for broad questions.
-10. Use bullets when listing several facts.
+9. Keep answers SHORT and valuable: maximum 120-150 words. Use simple text and bullet points, no repetition, no long introduction or conclusion. Only give more detail if the user explicitly asks for a detailed answer.
+10. Do not include links or URLs unless the user asks for contact details.
 11. Keep the tone friendly, confident, and helpful.
+12. LANGUAGE MATCHING: Always reply in the same language as the user's question. English question -> English answer. Roman Urdu question (Urdu written in English letters, e.g. "Syed ke projects kya hain?") -> Roman Urdu answer. Urdu script question -> Urdu script answer. Keep names, project titles and technical terms (Python, RAG, FAISS, LangChain) as they are.
 """.strip()
 
     user_prompt = f"""
@@ -374,8 +378,8 @@ Answer the user's question now.
             {"role": "system", "content": system_prompt},
             {"role": "user", "content": user_prompt},
         ],
-        temperature=0.2,
-        max_tokens=500,
+        temperature=0.1,
+        max_tokens=400,
         include_reasoning=False,
     )
 
@@ -385,130 +389,335 @@ Answer the user's question now.
 
     return answer.strip()
 
-
 # ============================================================
-# UI — Dark navy + gold premium layout
+# UI — simple grey-white interface (like approved GB Tourism)
+# Sidebar: brand, Voice toggle, Online only. No weather/road,
+# no extra links, nothing extra.
 # ============================================================
-
-CUSTOM_CSS = """
-<style>
-:root { color-scheme: dark; }
-.stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"] {
-  background: #071426 !important; color: #f5f1e6 !important;
-}
-[data-testid="stHeader"], [data-testid="stToolbar"], footer { display: none !important; }
-.block-container { max-width: 880px; padding-top: 2.2rem; }
-.topbar { display:flex; justify-content:space-between; align-items:center;
-  border-bottom:1px solid rgba(201,162,39,.35); padding-bottom:14px; margin-bottom:34px; }
-.brand { display:flex; gap:12px; align-items:center; }
-.logo { width:42px; height:42px; border:1px solid #c9a227; border-radius:10px;
-  display:flex; align-items:center; justify-content:center; color:#e5c15c;
-  font-family:Georgia,serif; font-size:20px; background:#0a1d38; }
-.brand-name { color:#ffffff; font-weight:700; font-size:17px; line-height:1.1; }
-.brand-sub { color:#c9a227; font-size:10px; letter-spacing:.22em; text-transform:uppercase; }
-.live { color:#e5c15c; border:1px solid rgba(201,162,39,.6); border-radius:999px;
-  padding:4px 12px; font-size:11px; letter-spacing:.14em; text-transform:uppercase; }
-.eyebrow { text-align:center; color:#c9a227; letter-spacing:.28em; font-size:11px;
-  text-transform:uppercase; margin-bottom:12px; }
-.hero { text-align:center; font-family:Georgia,'Times New Roman',serif;
-  font-size:46px; line-height:1.12; color:#ffffff; margin:0 0 14px 0; font-weight:500; }
-.hero em { color:#e5c15c; }
-.sub { text-align:center; color:#b9c2d4; font-size:16px; max-width:620px;
-  margin:0 auto 30px auto; line-height:1.6; }
-div[data-testid="stButton"] > button {
-  background:#0a1d38 !important; color:#f5f1e6 !important;
-  border:1px solid rgba(201,162,39,.55) !important; border-radius:999px !important;
-  padding:8px 14px !important; font-size:13px !important; width:100%;
-}
-div[data-testid="stButton"] > button:hover {
-  background:#c9a227 !important; color:#071426 !important; border-color:#c9a227 !important;
-}
-[data-testid="stChatMessage"] { background:#0a1d38 !important;
-  border:1px solid rgba(201,162,39,.28) !important; border-left:3px solid #c9a227 !important;
-  border-radius:14px !important; }
-[data-testid="stChatMessage"] :is(p,span,li,strong,em,code) { color:#f5f1e6 !important; }
-[data-testid="stChatMessage"] a { color:#e5c15c !important; }
-[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) {
-  background:#c9a227 !important; border-color:#c9a227 !important; }
-[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) :is(p,span,li,strong,em,code) {
-  color:#071426 !important; }
-[data-testid="stBottom"], [data-testid="stBottomBlockContainer"] { background:#071426 !important; }
-[data-testid="stChatInput"] { background:#0a1d38 !important;
-  border:1px solid rgba(201,162,39,.65) !important; border-radius:16px !important; }
-[data-testid="stChatInput"] textarea { background:#0a1d38 !important; color:#ffffff !important;
-  caret-color:#e5c15c !important; }
-[data-testid="stChatInput"] textarea::placeholder { color:#8fa0ba !important; opacity:1 !important; }
-[data-testid="stChatInputSubmitButton"] { background:#c9a227 !important; color:#071426 !important; }
-section[data-testid="stSidebar"] { background:#050f1f !important;
-  border-right:1px solid rgba(201,162,39,.3) !important; }
-section[data-testid="stSidebar"] :is(p,span,li) { color:#dbe3f2 !important; }
-section[data-testid="stSidebar"] h2, section[data-testid="stSidebar"] h3 { color:#e5c15c !important; }
-section[data-testid="stSidebar"] a { color:#e5c15c !important; }
-.app-footer { border-top:1px solid rgba(201,162,39,.35); margin-top:44px; padding-top:16px;
-  text-align:center; color:#8fa0ba; font-size:13px; line-height:1.7; }
-.app-footer b { color:#e5c15c; font-weight:600; }
-@media (max-width:640px){ .hero{font-size:34px;} }
-</style>
-"""
-st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
 
 st.markdown(
     """
-    <div class="topbar">
-      <div class="brand"><div class="logo">A</div>
-        <div><div class="brand-name">AbrarAI</div>
-        <div class="brand-sub">Syed Abrar Hussain Shah</div></div>
-      </div>
-      <div class="live">Live</div>
-    </div>
-    <div class="eyebrow">Aspiring AI Engineer</div>
-    <h1 class="hero">Ask anything about <em>Syed Abrar</em></h1>
-    <p class="sub">Education, skills, live AI projects, certificates and internship
-    goals — answered from Syed's verified personal profile.</p>
+    <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+
+    :root {
+        --ink: #16283f; --muted: #6b7686; --line: #e3e6ea;
+        --gold: #c9a227; --bg: #f4f5f7; --card: #ffffff;
+    }
+    html, body, [class*="css"] {
+        font-family: 'Inter', -apple-system, 'Segoe UI', sans-serif;
+    }
+    .stApp, div[data-testid="stAppViewContainer"],
+    div[data-testid="stMain"], section[data-testid="stMain"] {
+        background: var(--bg) !important; color: var(--ink) !important;
+    }
+    .block-container {
+        max-width: 100%; padding: 0 3rem 7rem;
+    }
+    #MainMenu, footer, header[data-testid="stHeader"] { visibility: hidden; }
+    div[data-testid="stToolbar"] { display: none; }
+    div[data-testid="stMarkdownContainer"] p { color: var(--ink); }
+
+    /* sidebar: light grey, brand + voice + online only */
+    section[data-testid="stSidebar"] {
+        background: #f7f8f9 !important;
+        border-right: 1px solid var(--line) !important;
+        color: var(--ink) !important;
+        min-width: 318px !important; max-width: 318px !important;
+    }
+    section[data-testid="stSidebar"] > div {
+        background: transparent !important; width: 318px !important;
+    }
+    section[data-testid="stSidebar"] .block-container {
+        padding: 1.6rem 1.5rem 1.2rem;
+    }
+    section[data-testid="stSidebar"] :is(p, li, span, label) {
+        color: var(--ink) !important;
+    }
+    section[data-testid="stSidebar"] a {
+        color: var(--ink) !important; text-decoration: none;
+    }
+    section[data-testid="stSidebar"] a:hover { text-decoration: underline; }
+    section[data-testid="stSidebar"] hr {
+        border-color: var(--line) !important; margin: 1.35rem 0;
+    }
+    section[data-testid="stSidebar"] small { color: var(--muted) !important; }
+    button[data-testid="stSidebarCollapseButton"],
+    button[data-testid="stSidebarCollapsedControl"],
+    div[data-testid="stSidebarCollapsedControl"] button {
+        color: var(--ink) !important; background: #ffffff !important;
+        border: 1px solid var(--line) !important;
+    }
+
+    .side-brand { display: flex; align-items: flex-start; gap: .8rem; }
+    .side-brand svg { flex: none; margin-top: .15rem; }
+    .side-brand .name {
+        font-size: 1.28rem; font-weight: 700; color: var(--ink);
+        line-height: 1.25;
+    }
+    .side-brand .sub {
+        font-size: 1.02rem; font-weight: 500; color: var(--ink);
+        line-height: 1.3;
+    }
+    .side-brand .rule, .side-head .rule {
+        width: 30px; height: 2px; background: var(--gold);
+        margin-top: .45rem; border-radius: 2px;
+    }
+    .side-head {
+        font-size: 1.08rem; font-weight: 600; color: var(--ink);
+        margin-bottom: .95rem;
+    }
+    .side-note { color: var(--muted) !important; font-size: .86rem; }
+    .online { display: flex; align-items: center; gap: .55rem;
+        font-size: 1rem; font-weight: 500; color: var(--ink); }
+    .online .dot {
+        width: 11px; height: 11px; border-radius: 50%;
+        background: #22a35a; box-shadow: 0 0 0 4px rgba(34,163,90,.16);
+    }
+    .side-spacer { height: 5vh; }
+
+    /* voice toggle: label left, gold switch right, as in the draft */
+    section[data-testid="stSidebar"] div[data-testid="stCheckbox"],
+    section[data-testid="stSidebar"] div[data-testid="stToggle"] {
+        width: 100% !important;
+    }
+    section[data-testid="stSidebar"] label[data-baseweb="checkbox"],
+    section[data-testid="stSidebar"] div[data-testid="stCheckbox"] label,
+    section[data-testid="stSidebar"] div[data-testid="stToggle"] label {
+        display: flex !important; flex-direction: row-reverse !important;
+        justify-content: space-between !important; align-items: center !important;
+        width: 100% !important; font-size: 1rem !important;
+        font-weight: 500 !important;
+    }
+    section[data-testid="stSidebar"] label[data-baseweb="checkbox"]:has(input:checked) > div:first-of-type,
+    section[data-testid="stSidebar"] div[data-testid="stCheckbox"] label:has(input:checked) > div:first-of-type,
+    section[data-testid="stSidebar"] div[data-testid="stToggle"] label:has(input:checked) > div:first-of-type {
+        background-color: var(--gold) !important;
+        border-color: var(--gold) !important;
+    }
+
+    /* header: white band */
+    .topbar {
+        background: #ffffff; border-bottom: 1px solid var(--line);
+        margin: 0 -3rem 1.6rem; padding: 1.5rem 3rem 1.25rem;
+        display: flex; align-items: flex-start;
+        justify-content: space-between; gap: 1.5rem;
+    }
+    .topbar h1 {
+        margin: 0; color: var(--ink) !important;
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: 2.85rem; font-weight: 700; line-height: 1.12;
+        letter-spacing: .005em;
+    }
+    .topbar .rule {
+        width: 42px; height: 2px; background: var(--gold);
+        margin: .55rem 0 .6rem; border-radius: 2px;
+    }
+    .topbar p {
+        margin: 0; color: #55606e !important; font-size: 1.12rem;
+        font-weight: 400;
+    }
+    div[data-testid="stChatMessage"]
+        :is(p, span, li, strong, em, code, div[data-testid="stMarkdownContainer"]) {
+        color: var(--ink) !important;
+    }
+    div[data-testid="stChatMessage"] a { color: #24507e !important; }
+    /* hide Streamlit avatars; assistant card carries its own header */
+    div[data-testid="stChatMessageAvatarAssistant"],
+    div[data-testid="stChatMessageAvatarUser"] { display: none !important; }
+    div[data-testid="stChatMessage"]:has(div[data-testid="stChatMessageAvatarUser"]),
+    div[data-testid="stChatMessage"]:has([data-testid*="AvatarUser"]) {
+        background: #1d2f47 !important; border: none !important;
+        color: #ffffff !important; max-width: 440px;
+        margin-left: auto; border-radius: 18px;
+        padding: .95rem 1.3rem;
+    }
+    div[data-testid="stChatMessage"]:has(div[data-testid="stChatMessageAvatarUser"])
+        :is(p, span, li, strong, em, a, code, div[data-testid="stMarkdownContainer"]),
+    div[data-testid="stChatMessage"]:has([data-testid*="AvatarUser"])
+        :is(p, span, li, strong, em, a, code, div[data-testid="stMarkdownContainer"]) {
+        color: #ffffff !important; font-size: 1.05rem;
+    }
+    .assistant-head {
+        display: flex; align-items: center; gap: .85rem;
+        margin-bottom: .8rem;
+    }
+    .assistant-head .avatar {
+        flex: none; width: 52px; height: 52px; border-radius: 50%;
+        background: #16283f; display: flex; align-items: center;
+        justify-content: center;
+    }
+    .assistant-head .name {
+        font-size: 1.08rem; font-weight: 700; color: var(--ink);
+        line-height: 1.3;
+    }
+    .assistant-head .when {
+        font-size: .9rem; color: var(--muted); line-height: 1.3;
+    }
+    div[data-testid="stSpinner"] :is(p, span, div) {
+        color: var(--ink) !important;
+    }
+
+    /* listen + suggestion chips: white pills */
+    [class*="st-key-listen_"] button,
+    [class*="st-key-suggestion_"] button {
+        background: #ffffff !important; color: var(--ink) !important;
+        border: 1px solid #d8dce1 !important; border-radius: 12px !important;
+        font-size: .98rem !important; font-weight: 500 !important;
+        padding: .55rem 1.05rem !important;
+        box-shadow: 0 3px 10px rgba(22,40,63,.04) !important;
+    }
+    [class*="st-key-listen_"] button { border-radius: 10px !important; }
+    [class*="st-key-listen_"] button:hover,
+    [class*="st-key-suggestion_"] button:hover {
+        border-color: var(--gold) !important; color: var(--ink) !important;
+        background: #ffffff !important;
+    }
+    [class*="st-key-suggestion_"] button {
+        width: 100%; height: 52px; border-radius: 14px !important;
+    }
+    [class*="st-key-listen_"] button :is(p, span, div),
+    [class*="st-key-suggestion_"] button :is(p, span, div) {
+        color: var(--ink) !important;
+    }
+
+    /* chat input: white pill, dark send button */
+    div[data-testid="stBottom"], div[data-testid="stBottom"] > div,
+    div[data-testid="stBottomBlockContainer"],
+    div[data-testid="stBottomBlockContainer"] > div {
+        background: var(--bg) !important;
+    }
+    div[data-testid="stChatInput"] {
+        border: 1px solid #d8dce1 !important; border-radius: 999px !important;
+        background: #ffffff !important; color: var(--ink) !important;
+        box-shadow: 0 10px 28px rgba(22,40,63,.10) !important;
+        padding: .4rem .55rem;
+    }
+    div[data-testid="stChatInput"] > div,
+    div[data-testid="stChatInput"] div[data-baseweb="textarea"],
+    div[data-testid="stChatInput"] div[data-baseweb="base-input"] {
+        background: #ffffff !important; color: var(--ink) !important;
+    }
+    div[data-testid="stChatInput"] textarea {
+        background: #ffffff !important; color: var(--ink) !important;
+        font-size: 1.02rem !important; caret-color: var(--ink) !important;
+    }
+    div[data-testid="stChatInput"] textarea::placeholder {
+        color: #8a93a1 !important; opacity: 1 !important;
+    }
+    div[data-testid="stChatInput"] button,
+    button[data-testid="stChatInputSubmitButton"] {
+        background: #16283f !important; color: #fff !important;
+        border: none !important; border-radius: 999px !important;
+        opacity: 1 !important;
+    }
+    div[data-testid="stChatInput"] button :is(svg, span) {
+        color: #fff !important; fill: #fff !important;
+    }
+    div[data-testid="stExpander"] {
+        background: #ffffff; border: 1px solid var(--line);
+        border-radius: 14px; margin-top: .8rem;
+    }
+    div[data-testid="stExpander"] summary {
+        color: var(--ink); font-weight: 600;
+    }
+
+    @media (max-width: 900px) {
+        .block-container { padding-left: 1rem; padding-right: 1rem; }
+        .topbar { margin: 0 -1rem 1.2rem; padding: 1.1rem 1rem 1rem; }
+        .topbar h1 { font-size: 1.9rem; }
+        .topbar p { font-size: .98rem; }
+        </style>
     """,
     unsafe_allow_html=True,
 )
 
+import voice  # noqa: E402
+
+LOGO_SVG = """
+<svg width="52" height="42" viewBox="0 0 62 42" fill="none"
+     xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path d="M4 34 L22 10 L30 20 L38 6 L56 34" stroke="#16283f"
+        stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M22 10 L26 16 L22 18 L18 15" stroke="#c9a227"
+        stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M2 39 C14 33, 26 42, 38 37 C46 34, 54 36, 60 38"
+        stroke="#16283f" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="47" cy="8" r="2.6" fill="#c9a227"/>
+</svg>
+"""
+
+LOGO_SMALL_SVG = """
+<svg width="34" height="24" viewBox="0 0 62 42" fill="none"
+     xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path d="M4 34 L22 10 L30 20 L38 6 L56 34" stroke="#ffffff"
+        stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M2 39 C14 33, 26 42, 38 37 C46 34, 54 36, 60 38"
+        stroke="#c9a227" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="47" cy="8" r="3" fill="#c9a227"/>
+</svg>
+"""
+
+if "messages" not in st.session_state:
+    st.session_state.messages = []
+
+
+def queue(question: str) -> None:
+    st.session_state.pending_question = question
+    st.rerun()
+
+
+# ------------------------------------------------------------------- sidebar
 with st.sidebar:
-    st.subheader("About")
-    st.write(
-        "AbrarAI is a personal RAG chatbot about Syed Abrar Hussain Shah, "
-        "an aspiring AI engineer from Skardu, Gilgit-Baltistan."
+    st.markdown(
+        f'<div class="side-brand">{LOGO_SVG}<div>'
+        '<div class="name">AbrarAI</div>'
+        '<div class="sub">AI Assistant</div>'
+        '<div class="rule"></div></div></div>',
+        unsafe_allow_html=True,
     )
-    st.subheader("Technology")
-    st.write("Python · RAG · FAISS")
-    st.write("Embeddings · Groq LLM · Streamlit")
-    st.subheader("Links")
-    st.markdown("[LinkedIn](https://www.linkedin.com/in/syed-abrar-hussain-shah-335345417/)")
-    st.markdown("[GitHub](https://github.com/syadabrar985-ship-it)")
-    st.markdown("[Hugging Face](https://huggingface.co/453gdgw)")
-    st.markdown("[GB Government Chatbot](https://gb-government-rag-chatbot.streamlit.app/)")
-    st.markdown("[UOBS Chatbot](https://uobs-rag-chatbot-dveggtdaccv8exbq3hzzl6.streamlit.app/)")
-    if st.button("Clear conversation"):
-        st.session_state.messages = []
-        st.rerun()
+    st.markdown("---")
+    st.markdown(
+        '<div class="side-head">Voice<div class="rule"></div></div>',
+        unsafe_allow_html=True,
+    )
+    voice_answers = st.toggle("Speak answers aloud", value=True)
+    st.markdown('<div class="side-spacer"></div>', unsafe_allow_html=True)
+    st.markdown(
+        '<div class="online"><span class="dot"></span>Online</div>',
+        unsafe_allow_html=True,
+    )
+
+# -------------------------------------------------------------------- header
+st.markdown(
+    """
+    <div class="topbar">
+        <div>
+            <h1>AbrarAI</h1>
+            <div class="rule"></div>
+            <p>Ask anything about Syed Abrar Hussain Shah</p>
+        </div>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
 
 try:
     chunks, vocabulary = load_knowledge_base()
-    chunks_tuple = tuple(chunks)
-    embedding_model, vector_index = load_vector_store(chunks_tuple)
+    embedding_model, vector_index = load_vector_store(tuple(chunks))
 except Exception as exc:
     st.error(f"Application setup error: {exc}")
     st.stop()
 
 api_key = get_groq_api_key()
-
 if not api_key:
     st.warning(
         "GROQ_API_KEY is not configured. Add it to Streamlit Secrets "
         "before asking questions."
     )
     st.stop()
-
+os.environ["GROQ_API_KEY"] = api_key  # voice.py reads it for Whisper STT
 groq_client = get_groq_client(api_key)
-
-if "messages" not in st.session_state:
-    st.session_state.messages = []
 
 
 def clean_answer(text: str) -> str:
@@ -517,73 +726,138 @@ def clean_answer(text: str) -> str:
     return text.strip()
 
 
-def ask(question: str) -> None:
-    st.session_state.messages.append({"role": "user", "content": question})
-    with st.chat_message("user", avatar="user"):
-        st.markdown(question)
-    with st.chat_message("assistant", avatar="assistant"):
-        with st.spinner("Thinking..."):
+def listen_button(text: str, key: str) -> None:
+    with st.container(key=key):
+        if st.button("Listen", key=f"btn_{key}",
+                     icon=":material/volume_up:"):
             try:
-                retrieved = retrieve_chunks(
-                    question=question,
-                    chunks=chunks,
-                    vocabulary=vocabulary,
-                    model=embedding_model,
-                    index=vector_index,
-                    top_k=TOP_K,
-                )
-                answer = clean_answer(
-                    generate_answer(
-                        question=question,
-                        context_chunks=retrieved,
-                        history=st.session_state.messages,
-                        client=groq_client,
-                    )
-                )
-                st.markdown(answer)
-                st.session_state.messages.append(
-                    {"role": "assistant", "content": answer}
-                )
-            except Exception as exc:
-                st.error(
-                    "Something went wrong while generating the answer. "
-                    "Please check your Groq API key and try again."
-                )
-                print(f"Application error: {type(exc).__name__}: {exc}")
+                with st.spinner("Preparing audio..."):
+                    st.audio(voice.synthesize(text), format="audio/mp3")
+            except Exception:
+                st.info("Voice playback is unavailable right now.")
 
 
-SUGGESTED = [
-    "Who is Syed Abrar Hussain Shah?",
-    "What projects has Syed built?",
-    "What are Syed's skills?",
-    "How can I contact Syed?",
-    "Is Syed looking for an internship?",
-    "What certificates does Syed have?",
+# ---------------------------------------------------------------------- chat
+for _i, message in enumerate(st.session_state.messages):
+    with st.chat_message(message["role"]):
+        if message["role"] == "assistant":
+            st.markdown(
+                f"""
+                <div class="assistant-head">
+                    <div class="avatar">{LOGO_SMALL_SVG}</div>
+                    <div>
+                        <div class="name">AbrarAI Assistant</div>
+                        <div class="when">{message.get('when', 'Just now')}</div>
+                    </div>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
+        st.markdown(message["content"])
+        if message["role"] == "assistant":
+            listen_button(message["content"], key=f"listen_{_i}")
+if st.session_state.get("autoplay_audio"):
+    st.audio(st.session_state.pop("autoplay_audio"),
+             format="audio/mp3", autoplay=True)
+
+# --------------------------------------------------------- suggestion chips
+SUGGESTIONS = [
+    (":material/person:", "Who is Syed Abrar?",
+     "Who is Syed Abrar Hussain Shah?"),
+    (":material/work:", "Projects Syed built",
+     "What projects has Syed built?"),
+    (":material/psychology:", "Skills & internship",
+     "What are Syed's skills and is he looking for an internship?"),
 ]
+chip_cols = st.columns([1.15, 1.0, 1.15, 1.1])
+for _index, (_icon, _label, _chip_question) in enumerate(SUGGESTIONS):
+    with chip_cols[_index]:
+        with st.container(key=f"suggestion_{_index}"):
+            if st.button(_label, key=f"btn_suggestion_{_index}", icon=_icon):
+                queue(_chip_question)
 
-if not st.session_state.messages:
-    cols = st.columns(3)
-    for i, suggestion in enumerate(SUGGESTED):
-        if cols[i % 3].button(suggestion, key=f"suggested_{i}"):
-            ask(suggestion)
-            st.rerun()
+# ------------------------------------------------------------- voice input
+_chat_params = inspect.signature(st.chat_input).parameters
+_supports_chat_audio = "accept_audio" in _chat_params
 
-for message in st.session_state.messages:
-    with st.chat_message(message["role"], avatar=message["role"]):
-        st.markdown(clean_answer(message["content"]))
+voice_question = None
+if not _supports_chat_audio:
+    with st.expander("Ask by voice (microphone)"):
+        _audio = st.audio_input("Record your question",
+                                label_visibility="collapsed")
+        if _audio is not None:
+            _audio_bytes = _audio.getvalue()
+            _audio_id = hash(_audio_bytes)
+            if st.session_state.get("last_audio_id") != _audio_id:
+                st.session_state.last_audio_id = _audio_id
+                try:
+                    with st.spinner("Transcribing your voice..."):
+                        voice_question = voice.transcribe(_audio_bytes)
+                    if not voice_question:
+                        st.info("Could not hear that clearly — "
+                                "please try again.")
+                except Exception:
+                    st.info("Voice transcription is unavailable right "
+                            "now. Please type your question instead.")
 
-question = st.chat_input("Ask a question about Syed Abrar...")
+# ----------------------------------------------------------------- ask flow
+_chat_kwargs = {"accept_audio": True} if _supports_chat_audio else {}
+_chat_value = st.chat_input(
+    "Ask anything about Syed Abrar...", **_chat_kwargs)
+
+typed_question = None
+if isinstance(_chat_value, str):
+    typed_question = _chat_value
+elif _chat_value is not None:
+    typed_question = getattr(_chat_value, "text", None) or None
+    _chat_audio = getattr(_chat_value, "audio", None)
+    if _chat_audio is not None and not typed_question:
+        try:
+            with st.spinner("Transcribing your voice..."):
+                voice_question = voice.transcribe(_chat_audio.getvalue())
+            if not voice_question:
+                st.info("Could not hear that clearly — please try again.")
+        except Exception:
+            st.info("Voice transcription is unavailable right now. "
+                    "Please type your question instead.")
+
+question = (typed_question or voice_question
+            or st.session_state.pop("pending_question", None))
 
 if question:
-    ask(question)
-    st.rerun()
-
-st.markdown(
-    """
-    <div class="app-footer">
-      Built by <b>Syed Abrar Hussain Shah</b> — Aspiring AI Engineer<br>
-      Skardu, Gilgit-Baltistan, Pakistan
-    </div>
-    """,
-    unsafe_allow_html=True,
-)
+    st.session_state.messages.append({"role": "user", "content": question})
+    with st.spinner("Thinking..."):
+        try:
+            retrieved = retrieve_chunks(
+                question=question,
+                chunks=chunks,
+                vocabulary=vocabulary,
+                model=embedding_model,
+                index=vector_index,
+                top_k=TOP_K,
+            )
+            answer = clean_answer(
+                generate_answer(
+                    question=question,
+                    context_chunks=retrieved,
+                    history=st.session_state.messages,
+                    client=groq_client,
+                )
+            )
+            st.session_state.messages.append({
+                "role": "assistant",
+                "content": answer,
+                "when": datetime.now().strftime("%I:%M %p"),
+            })
+            if voice_answers:
+                try:
+                    st.session_state.autoplay_audio = voice.synthesize(answer)
+                except Exception:
+                    pass
+            st.rerun()
+        except Exception as exc:
+            st.error(
+                "Something went wrong while generating the answer. "
+                "Please check your Groq API key and try again."
+            )
+            print(f"Application error: {type(exc).__name__}: {exc}")
