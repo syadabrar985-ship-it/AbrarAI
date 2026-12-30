@@ -1,3 +1,4 @@
+import base64
 import inspect
 import os
 import re
@@ -451,6 +452,7 @@ st.markdown(
 
     .side-brand { display: flex; align-items: flex-start; gap: .8rem; }
     .side-brand svg { flex: none; margin-top: .15rem; }
+    .side-brand img { flex: none; width: 56px; height: 56px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); }
     .side-brand .name {
         font-size: 1.28rem; font-weight: 700; color: var(--ink);
         line-height: 1.25;
@@ -547,6 +549,7 @@ st.markdown(
         background: #16283f; display: flex; align-items: center;
         justify-content: center;
     }
+    .assistant-head .avatar img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
     .assistant-head .name {
         font-size: 1.08rem; font-weight: 700; color: var(--ink);
         line-height: 1.3;
@@ -634,29 +637,15 @@ st.markdown(
 
 import voice  # noqa: E402
 
-LOGO_SVG = """
-<svg width="52" height="42" viewBox="0 0 62 42" fill="none"
-     xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <path d="M4 34 L22 10 L30 20 L38 6 L56 34" stroke="#16283f"
-        stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M22 10 L26 16 L22 18 L18 15" stroke="#c9a227"
-        stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M2 39 C14 33, 26 42, 38 37 C46 34, 54 36, 60 38"
-        stroke="#16283f" stroke-width="2" stroke-linecap="round"/>
-  <circle cx="47" cy="8" r="2.6" fill="#c9a227"/>
-</svg>
-"""
+def _logo_img(filename, alt):
+    try:
+        data = base64.b64encode((Path(__file__).with_name(filename)).read_bytes()).decode()
+        return f'<img src="data:image/png;base64,{data}" alt="{alt}">'
+    except Exception:
+        return ""
 
-LOGO_SMALL_SVG = """
-<svg width="34" height="24" viewBox="0 0 62 42" fill="none"
-     xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <path d="M4 34 L22 10 L30 20 L38 6 L56 34" stroke="#ffffff"
-        stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M2 39 C14 33, 26 42, 38 37 C46 34, 54 36, 60 38"
-        stroke="#c9a227" stroke-width="2.6" stroke-linecap="round"/>
-  <circle cx="47" cy="8" r="3" fill="#c9a227"/>
-</svg>
-"""
+LOGO_SVG = _logo_img("abrarai-anime-logo.png", "AbrarAI logo")
+LOGO_SMALL_SVG = LOGO_SVG
 
 if "messages" not in st.session_state:
     st.session_state.messages = []
