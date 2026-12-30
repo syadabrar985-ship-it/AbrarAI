@@ -379,7 +379,7 @@ Answer the user's question now.
             {"role": "system", "content": system_prompt},
             {"role": "user", "content": user_prompt},
         ],
-        temperature=0.1,
+        temperature=0.3,
         max_tokens=400,
         include_reasoning=False,
     )
